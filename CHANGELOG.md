@@ -1,8 +1,23 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/outbox` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.3.1-alpha - 2026-12-08
+
+To update: update `phil/outbox-bundle` to 0.2.2-alpha as well and run its migration, which widens the `id` column of
+the outbox table to 36 bytes; a store of the application keeps up to `RecordId::MAX_LENGTH` bytes.
+
+### Changed
+
+- `RecordId::generate()` gives a UUID v7 from `symfony/uid`, now required, in lowercase RFC 9562 form (36 characters,
+  ordered by creation time) instead of 32 random hexadecimal digits; an `OutboxStore` keeps up to
+  `RecordId::MAX_LENGTH`, 36, bytes. `RecordId::PATTERN` and `fromString()` still accept the 32 digits of a record
+  written before. Claim tokens stay 128 random bits.
+- Conflicts with `phil/outbox-bundle` below 0.2.2-alpha, whose table holds 32 bytes.
 
 ## 0.3.0-alpha - 2026-12-01
 
