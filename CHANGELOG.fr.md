@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=728c51647fd9d2b724f5f61ef04f238f7a3b4c4bb089d93f76c282503874b3b0 -->
+<!-- phil-dev source-sha256=ca419981493592d3cc94b63c4b89a56de63b9acb9513fc2f3a92325f5d35a38e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,15 @@ Tous les changements notables de `phil/outbox` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.2-alpha - 2026-12-22
 
-La prochaine version est la 0.3.1-alpha.
+### Corrigé
+
+- Le délai avant une reprise, le bail d'un relais, la conservation et le délai de grâce d'un type inconnu durent le
+  temps prévu autour d'un changement d'heure, quand l'horloge est dans un fuseau qui en a un : l'écart était d'une
+  heure.
+
+## 0.3.1-alpha - 2026-12-08
 
 Pour mettre à jour : mettez aussi à jour `phil/outbox-bundle` à la 0.2.2-alpha et exécutez sa migration, qui élargit la
 colonne `id` de la table de la boîte d'envoi à 36 octets ; un stockage de l'application garde jusqu'à
